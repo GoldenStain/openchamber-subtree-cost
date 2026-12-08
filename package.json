@@ -1,0 +1,48 @@
+{
+  "name": "openchamber-subtree-cost",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GoldenStain/openchamber-subtree-cost.git"
+  },
+  "description": "Accurate Work Status cost rollup across a session and all descendant subagent sessions.",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.9.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "subtree-cost",
+        "name": "Subtree Cost",
+        "icon": "money-dollar-circle"
+      },
+      "statusSection": {
+        "entry": "status/index.html",
+        "title": "Subtree Cost",
+        "height": 120,
+        "defaultExpanded": true
+      },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "provides": [
+          "opencode"
+        ]
+      }
+    }
+  },
+  "scripts": {
+    "build": "bun build src/service.ts --target=node --format=esm --outfile=service/main.js && bun build src/status.ts --target=browser --format=iife --minify --outfile=status/main.js",
+    "check": "tsc --noEmit && bunx openchamber-guest-check",
+    "test": "node --experimental-strip-types --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@openchamber/sdk": "^2.9.0",
+    "@types/node": "^22.19.1",
+    "typescript": "^5.9.3"
+  }
+}
