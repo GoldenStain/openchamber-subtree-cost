@@ -400,7 +400,34 @@ const render = (): void => {
       const archivedPart = item.archived ? (zh ? ' · 已归档' : ' · archived') : '';
       btn.title = `${item.title} (${item.id})${nestedPart}${archivedPart}`;
       btn.addEventListener('click', () => {
-        void host.openSession(item.id).catch(() => undefined);
+        void host.openSession(item.id).catch((error) => {
+          const code = error instanceof HostRequestError ? error.code : '';
+          if (code === 'NOT_GRANTED') {
+            void host.toast({
+              kind: 'error',
+              message: zh
+                ? '请在 Settings → Extensions 中授予此扩展「sessions」权限以跳转会话。'
+                : 'Grant the "sessions" capability in Settings → Extensions to open child sessions.',
+            }).catch(() => undefined);
+            return;
+          }
+          if (code === 'NO_SESSION') {
+            void host.toast({
+              kind: 'info',
+              message: zh
+                ? `该子会话（${item.id}）当前未加载到 OpenChamber 客户端缓存中，无法直接跳转。`
+                : `Child session ${item.id} is not loaded in OpenChamber client memory yet.`,
+              copy: { text: item.id },
+            }).catch(() => undefined);
+            return;
+          }
+          void host.toast({
+            kind: 'error',
+            message: zh
+              ? `无法打开会话 ${item.id}：${error instanceof Error ? error.message : String(error)}`
+              : `Could not open session ${item.id}: ${error instanceof Error ? error.message : String(error)}`,
+          }).catch(() => undefined);
+        });
       });
 
       const dot = el('span', item.subtreeCost > 0 ? 'dot' : 'dot muted');

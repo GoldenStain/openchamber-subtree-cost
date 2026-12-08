@@ -1,6 +1,6 @@
 {
   "name": "openchamber-subtree-cost",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -26,6 +26,9 @@
         "height": 120,
         "defaultExpanded": true
       },
+      "capabilities": [
+        "sessions"
+      ],
       "service": {
         "entry": "service/main.js",
         "runtime": "host",

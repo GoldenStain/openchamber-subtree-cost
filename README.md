@@ -21,7 +21,7 @@ In **Work Status**, the 3 summary rows (**Total**, **Session**, **Subagents**) s
   ```text
   https://github.com/GoldenStain/openchamber-subtree-cost
   ```
-- Approve the requested `service` and `opencode` (read-only OpenCode session access) permissions.
+- Approve the requested `service`, `opencode` (read-only OpenCode session access), and `sessions` (click-to-open child sessions) permissions.
 
 ## Development
 
